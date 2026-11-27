@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Para ti</title>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#f6f1ff; --ink-soft:#d6d0f0; --card:rgba(18,19,52,.66); --line:rgba(255,255,255,.18);
+  --accent:#ffb8c6; --accent-ink:#2a1233;
+  --serif:'Young Serif',Georgia,'Times New Roman',serif;
+  --sans:'Figtree',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--ink:#f6f1ff;--card:rgba(18,19,52,.66)}}
+:root[data-theme="dark"]{--ink:#f6f1ff;--card:rgba(18,19,52,.66)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:#14163a;color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.65;min-height:100vh}
+#sky{position:fixed;inset:0;z-index:-3;background:#14163a}
+#sun{position:fixed;left:50%;bottom:-170px;width:340px;height:340px;margin-left:-170px;border-radius:50%;z-index:-2;pointer-events:none;
+  background:radial-gradient(circle,#fff3d6 0%,#ffd0a0 35%,rgba(255,170,150,0) 70%);opacity:0;transform:translateY(120%)}
+#stars{position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:
+   radial-gradient(1.5px 1.5px at 12% 18%,#fff,transparent),radial-gradient(1px 1px at 30% 8%,#fff,transparent),
+   radial-gradient(2px 2px at 55% 14%,#fff,transparent),radial-gradient(1px 1px at 78% 22%,#fff,transparent),
+   radial-gradient(1.5px 1.5px at 90% 9%,#fff,transparent),radial-gradient(1px 1px at 20% 40%,#fff,transparent),
+   radial-gradient(1.5px 1.5px at 68% 45%,#fff,transparent),radial-gradient(1px 1px at 42% 30%,#fff,transparent),
+   radial-gradient(1px 1px at 8% 62%,#fff,transparent),radial-gradient(1.5px 1.5px at 85% 66%,#fff,transparent);
+  animation:twinkle 5s ease-in-out infinite alternate}
+@keyframes twinkle{from{filter:brightness(.7)}to{filter:brightness(1.3)}}
+main{max-width:560px;margin:0 auto;padding:0 22px 90px}
+section{padding:52px 0}
+.hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center}
+h1,h2{font-family:var(--serif);font-weight:400;line-height:1.15;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,9vw,3.2rem)}
+h2{font-size:1.7rem}
+h3{font-family:var(--serif);font-weight:400;font-size:1.15rem;margin:0 0 8px;color:var(--accent)}
+p{margin:0 0 14px}
+.lead{color:var(--ink-soft);font-size:1.1rem}
+.hint{margin-top:36px;color:var(--ink-soft);font-size:.95rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;margin-bottom:14px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.card p:last-child{margin-bottom:0}
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:12px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);overflow:hidden}
+summary{cursor:pointer;padding:18px 20px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:56px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'+';font-size:1.5rem;color:var(--accent);transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 20px;margin:0 0 18px;color:var(--ink-soft)}
+summary:focus-visible,button:focus-visible,a.btn:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+ol.steps{list-style:none;margin:0;padding:0;border-left:2px solid var(--line);margin-left:10px}
+ol.steps li{position:relative;padding:0 0 22px 26px}
+ol.steps li::before{content:'';position:absolute;left:-7px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--accent)}
+ol.steps li:last-child{padding-bottom:0}
+.letter p{font-size:1.08rem}
+.sign{font-family:var(--serif);margin-top:22px;font-size:1.2rem}
+textarea{width:100%;min-height:110px;margin-top:18px;border-radius:16px;border:1px solid var(--line);background:rgba(10,10,40,.55);color:var(--ink);font:inherit;padding:14px;resize:vertical}
+textarea::placeholder{color:var(--ink-soft)}
+.choices{display:flex;flex-direction:column;gap:12px;margin-top:18px}
+a.btn{display:block;text-align:center;text-decoration:none;font-weight:600;border-radius:999px;padding:16px 22px;min-height:52px;border:1px solid var(--line);color:var(--ink);background:rgba(10,10,40,.45)}
+a.btn.main{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.small{font-size:.9rem;color:var(--ink-soft);margin-top:16px}
+@media (prefers-reduced-motion:reduce){#stars{animation:none}}
+</style>
+</head>
+<body>
+<div id="sky"></div><div id="stars"></div><div id="sun"></div>
+<main>
+  <section class="hero">
+    <h1>Dices que soy serio y frío.</h1>
+    <p class="lead">Tienes algo de razón. Hice esta página para que conozcas otra parte de mí, la que casi nunca supe mostrarte.</p>
+    <p class="hint">Desliza hacia abajo, despacio. Fíjate en el cielo.</p>
+  </section>
+
+  <section>
+    <h2>Lo que reconozco</h2>
+    <p class="lead">Antes de pedirte nada, quiero decirte lo que ya entendí.</p>
+    <div class="card"><h3>Te dejé esperando</h3><p>Trabajaba, estudiaba y cuidaba de mis hermanas, y lo poco que me quedaba no llegaba hasta ti. Tus reclamos tenían razón.</p></div>
+    <div class="card"><h3>Te hice sentir sola</h3><p>A veces estaba a tu lado, pero no estaba de verdad. Eso pesa más que no tener tiempo.</p></div>
+    <div class="card"><h3>Me cerré</h3><p>Cuando algo me dolía, lo guardaba. Desde afuera parecía frialdad, y tú no tenías cómo saber lo que había adentro.</p></div>
+    <div class="card"><h3>Miré tus fallas y no las mías</h3><p>Esperaba que cambiaras cosas sin mirar lo que me tocaba cambiar a mí. Los dos teníamos algo que aprender, y yo no lo vi a tiempo.</p></div>
+  </section>
+
+  <section>
+    <h2>Lo que aprendí</h2>
+    <p class="lead">Toca cada uno.</p>
+    <details><summary>A escuchar sin apurarme</summary><p>Antes oía mientras pensaba en todo lo pendiente. Estoy aprendiendo a dejar lo demás a un lado cuando alguien me habla de lo que le importa.</p></details>
+    <details><summary>A decir lo que siento</summary><p>Callarme no me protegía, solo me alejaba. Prefiero decirlo aunque me cueste, y que tú puedas decirme lo tuyo también.</p></details>
+    <details><summary>A pedir perdón de verdad</summary><p>Sin excusas y sin esperar nada a cambio. Lo que te dije ese día era sincero, y sé que no borra lo que pasó.</p></details>
+    <details><summary>A organizarme mejor</summary><p>Mis responsabilidades no desaparecen, pero estoy aprendiendo a planear mi tiempo para que nadie importante se quede esperando.</p></details>
+    <details><summary>A no dar a nadie por sentado</summary><p>Las personas que uno quiere no están ahí para siempre. Hay que cuidarlas mientras se puede, no cuando ya duele.</p></details>
+  </section>
+
+  <section>
+    <h2>Lo que valoro de ti</h2>
+    <div class="card">
+      <p>Que me escucharas cuando te pedí perdón, aunque te dolió. No era obligatorio, y lo hiciste.</p>
+      <p>Que hoy trabajes y te esfuerces. Me alegra verlo, y lo digo en serio.</p>
+      <p>Tu risa y tu forma espontánea de ser. No te pido ser otra persona.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Lo que te prometo y lo que no</h2>
+    <div class="card">
+      <h3>Te prometo</h3>
+      <p>Hablarte claro, aunque sea difícil. Avisarte cuando no pueda estar. Escucharte sin apuro. No compararte con nadie. Tener paciencia, igual que espero que la tengas conmigo.</p>
+    </div>
+    <div class="card">
+      <h3>No te prometo</h3>
+      <p>Que todo será perfecto ni que cambiaré de golpe. Mi vida sigue ocupada y mis hermanas son parte de ella. Prefiero que lo sepas desde ahora y no que lo descubras después. Con calma, y sin presión, me gustaría que ustedes se conocieran mejor algún día.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Cómo me gustaría empezar</h2>
+    <ol class="steps">
+      <li><h3>Hablar claro</h3><p>Tú y yo, con calma, sobre lo que cada uno siente y necesita. Sin reproches.</p></li>
+      <li><h3>Conocernos de nuevo</h3><p>A la persona que eres hoy y a la que soy yo, a tu ritmo.</p></li>
+      <li><h3>Decidir juntos</h3><p>Si de verdad queremos intentarlo otra vez, o si es mejor quedar bien como estamos.</p></li>
+    </ol>
+  </section>
+
+  <section class="letter">
+    <h2>Lo que quiero decirte</h2>
+    <div class="card">
+      <p>Gracias por escucharme. Sé que no fue fácil, y sé que lloraste. No lo olvido.</p>
+      <p>No te escribo para que olvides lo que pasó ni para que decidas hoy. Te escribo porque me importas, porque he pensado mucho en lo que fallé, y porque no quería que pensaras que soy solo la persona fría que conociste.</p>
+      <p>Si la respuesta es que no, o que necesitas más tiempo, lo voy a respetar. Esto no es una presión, es una puerta que dejo abierta.</p>
+      <p class="sign">Con cariño, de verdad.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Una sola pregunta</h2>
+    <p class="lead">Cualquier respuesta está bien.</p>
+    <p>¿Te gustaría que volvamos a conocernos, con calma?</p>
+    <textarea id="msg" aria-label="Mensaje opcional" placeholder="Si quieres agregar algo, escríbelo aquí (opcional)."></textarea>
+    <div class="choices">
+      <a class="btn main" data-r="yes" href="#">Sí, con calma</a>
+      <a class="btn" data-r="time" href="#">Necesito más tiempo</a>
+      <a class="btn" data-r="talk" href="#">Prefiero hablarlo en persona</a>
+    </div>
+    <p class="small">Al tocar uno, se abrirá WhatsApp con tu respuesta escrita. Tú decides si la envías.</p>
+  </section>
+</main>
+<script>
+/* ====== EDITA SOLO ESTA PARTE ====== */
+var NUMERO = '947294652';   /* código de país + número, sin + ni espacios. Perú = 51 */
+var TEXTOS = {
+  yes:  'Vi la página que me enviaste. Me gustaría que volvamos a conocernos, con calma.',
+  time: 'Vi la página que me enviaste. Gracias, pero necesito más tiempo.',
+  talk: 'Vi la página que me enviaste. Prefiero que lo hablemos en persona.'
+};
+/* ==================================== */
+(function(){
+  var sky=document.getElementById('sky'),stars=document.getElementById('stars'),sun=document.getElementById('sun');
+  function mix(a,b,t){return a.map(function(v,i){return Math.round(v+(b[i]-v)*t)})}
+  var nT=[20,22,58],nB=[44,48,104],dT=[122,104,178],dB=[255,170,150];
+  function paint(){
+    var h=document.documentElement,max=h.scrollHeight-window.innerHeight;
+    var p=max>0?Math.min(1,Math.max(0,window.scrollY/max)):0;
+    sky.style.background='linear-gradient(180deg,rgb('+mix(nT,dT,p)+') 0%,rgb('+mix(nB,dB,p)+') 100%)';
+    stars.style.opacity=String(1-p*0.95);
+    sun.style.opacity=String(Math.min(1,p*1.3));
+    sun.style.transform='translateY('+Math.round((1-p)*120)+'%)';
+  }
+  window.addEventListener('scroll',paint,{passive:true});window.addEventListener('resize',paint);paint();
+  var msg=document.getElementById('msg');
+  function link(k){
+    var t=TEXTOS[k],extra=msg.value.trim();
+    if(extra){t+='\n\n'+extra}
+    return 'https://wa.me/'+NUMERO+'?text='+encodeURIComponent(t);
+  }
+  document.querySelectorAll('a[data-r]').forEach(function(a){
+    a.addEventListener('click',function(e){e.preventDefault();window.open(link(a.dataset.r),'_blank','noopener')});
+  });
+})();
+</script>
+</body>
+</html>
